@@ -31,8 +31,8 @@ header p{max-width:75ch;margin:10px 0 0;color:#e8d8bb}
 @media(max-width:900px){.bar{position:static}}
 main{padding:18px 16px 40px}
 #grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
-.card{background:var(--panel);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:8px;padding:8px;text-align:start;color:var(--ink);display:flex;flex-direction:column;gap:6px}
-.card:hover{border-color:var(--accent)}
+.card{background:color-mix(in srgb,var(--c) 14%,var(--panel));border:3px solid var(--c);border-radius:10px;padding:8px;text-align:start;color:var(--ink);display:flex;flex-direction:column;gap:6px}
+.card:hover{box-shadow:0 0 0 3px var(--accent)}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:4px}
 .tile{display:block;aspect-ratio:1;border-radius:4px;background-repeat:no-repeat;background-color:#fff}
 .pt{background-image:url(parch.jpg);background-size:1200% 2000%}
