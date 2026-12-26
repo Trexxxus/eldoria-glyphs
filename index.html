@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Eldoria parchment – community glyph identification</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+SC:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f1e7d3,#1b140d);--panel:light-dark(#fbf5e8,#271d13);--ink:light-dark(#2a1d10,#f1e6d2);--mute:light-dark(#6e5a43,#b9a68b);--line:light-dark(#d8c6a5,#4a3826);--jade:#1f7a5c;--amber:#c98a12;--red:#b3362b;--accent:light-dark(#8c2f1c,#e3734f)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Cormorant SC",Georgia,serif;line-height:1.05;margin:0}
+button,input,textarea{font:inherit}button{cursor:pointer}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header{background:linear-gradient(180deg,#3a2614,#22160b);color:#f4e8d0;padding:28px 16px 22px}
+header a{color:#f6d58a}
+.wrap{max-width:1240px;margin:0 auto}
+header h1{font-size:clamp(32px,5vw,50px);color:#f6d58a}
+header p{max-width:75ch;margin:10px 0 0;color:#e8d8bb}
+.stats{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:16px}
+.stat b{font-size:26px;display:block;line-height:1}.stat span{font-size:13px;color:#d9c6a3}
+#status{margin-top:14px;font-size:14px;background:#00000033;border-left:4px solid #f6d58a;padding:8px 12px;border-radius:4px}
+.bar{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--line);padding:10px 16px}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:8px 14px;min-height:40px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#q{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:8px 12px;font-size:16px;min-height:40px;flex:1 1 180px;max-width:280px}
+@media(max-width:900px){.bar{position:static}}
+main{padding:18px 16px 40px}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.card{background:var(--panel);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:8px;padding:8px;text-align:start;color:var(--ink);display:flex;flex-direction:column;gap:6px}
+.card:hover{border-color:var(--accent)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.tile{display:block;aspect-ratio:1;border-radius:4px;background-repeat:no-repeat;background-color:#fff}
+.pt{background-image:url(parch.jpg);background-size:1200% 2000%}
+.ct{background-image:url(cat.jpg)}
+.ct.none{background:repeating-linear-gradient(45deg,#fff 0 6px,#ddd 6px 7px)}
+.k{display:flex;justify-content:space-between;font-weight:700;font-size:14px}.k .l{color:var(--accent)}
+.code{font-size:13px;color:var(--mute)}
+.n{font-size:12px;background:var(--accent);color:#fff;border-radius:999px;padding:0 7px}
+.foot{font-size:13px;color:var(--mute);margin:14px 0 0}
+#dlg{position:fixed;inset:0;background:#0009;display:none;align-items:flex-start;justify-content:center;padding:20px 12px;overflow:auto;z-index:20}
+#dlg.on{display:flex}
+.box{background:var(--panel);color:var(--ink);border-radius:12px;max-width:760px;width:100%;padding:18px;border-top:6px solid var(--c)}
+.box h2{font-size:34px}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin:12px 0}
+.top figure{margin:0}.top figcaption{font-size:13px;color:var(--mute);margin-top:4px}
+.note{background:var(--bg);border-radius:8px;padding:10px 12px}
+.props{list-style:none;padding:0;margin:8px 0;display:grid;gap:8px}
+.props li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;align-items:start;border:1px solid var(--line);border-radius:8px;padding:8px}
+.props .tile{width:64px}
+.who{font-weight:700}.when{font-size:12px;color:var(--mute)}
+.act{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{display:inline-flex;align-items:center;background:var(--accent);color:#fff;border:0;border-radius:8px;padding:10px 18px;min-height:44px;font-weight:700;text-decoration:none}
+.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.prev{display:grid;grid-template-columns:minmax(0,1fr) 72px;gap:10px;align-items:end;margin-top:12px}
+.prev input{width:100%;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:10px;font-size:16px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>Eldoria parchment: let's identify the glyphs together</h1>
+<p>The 240 cells of the bottle parchment grid (12 columns × 20 rows), each next to the Bonn catalogue sign we currently propose. Open a cell to see everyone's proposals and add yours (free GitHub account). Red cells are where help matters most. No chest 1 or chest 2 spoilers here.</p>
+<div class="stats" id="stats"></div>
+<div id="status">Loading community proposals…</div>
+</div></header>
+<div class="bar"><div class="wrap">
+<button class="chip" data-f="all" aria-pressed="true">All</button>
+<button class="chip" data-f="uncertain" aria-pressed="false">Uncertain</button>
+<button class="chip" data-f="probable" aria-pressed="false">Probable</button>
+<button class="chip" data-f="sure" aria-pressed="false">Sure</button>
+<button class="chip" data-f="props" aria-pressed="false">With proposals</button>
+<input id="q" type="search" placeholder="Cell 3,10 or code 185bv…" aria-label="Search a cell or a code">
+</div></div>
+<main><div class="wrap">
+<div id="grid"></div>
+<p class="foot">Glyph crops: the game's bottle parchment. Signs: Bonn catalogue (Thesaurus of Maya writing, TWKM codes); readings at <a href="https://mayaglyphs.org/concTWKM.html">mayaglyphs.org</a>. Our notes are in French. Full table: <a href="glyphs.csv">glyphs.csv</a>.</p>
+</div></main>
+
+<div id="dlg" role="dialog" aria-modal="true" aria-labelledby="dt"><div class="box" id="box">
+<div class="act" style="justify-content:space-between"><h2 id="dt"></h2><div class="act"><button class="btn ghost" id="prev" aria-label="Previous cell">←</button><button class="btn ghost" id="next" aria-label="Next cell">→</button><button class="btn ghost" id="close">Close</button></div></div>
+<div class="top"><figure><div class="tile pt" id="dp"></div><figcaption>Parchment glyph</figcaption></figure><figure><div class="tile ct" id="dc"></div><figcaption id="dcc"></figcaption></figure></div>
+<div class="note" id="dn"></div>
+<h3 style="margin:16px 0 0">Community proposals</h3>
+<ul class="props" id="dl"></ul>
+<div class="prev"><div><label for="pcode"><b>Preview a catalogue code</b> (e.g. 185bv)</label><input id="pcode" maxlength="20"></div><div class="tile ct none" id="pprev" aria-hidden="true"></div></div>
+<div class="act" style="margin-top:12px"><a class="btn" id="propose" href="#" target="_blank" rel="noopener">Propose a sign for this cell</a><a class="btn ghost" id="agree" href="#" target="_blank" rel="noopener">I agree with the current one</a></div>
+<p class="foot">Both buttons open a pre-filled GitHub issue. Vote on existing proposals with 👍 on GitHub; votes show up here.</p>
+</div></div>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const COL={sure:'var(--jade)',probable:'var(--amber)',uncertain:'var(--red)'};
+// Repository: from the GitHub Pages address (owner.github.io/repo), or set here by hand.
+const OWNER=location.hostname.endsWith('github.io')?location.hostname.split('.')[0]:'YOUR-GITHUB-NAME';
+const REPO=location.hostname.endsWith('github.io')?(location.pathname.split('/')[1]||OWNER+'.github.io'):'eldoria-glyphs';
+let D=null,IDX={},filter='all',query='',P={},cur=-1;
+
+function catPos(code){
+  const c=String(code||'').trim().split(/[\s+]/)[0].toLowerCase();
+  if(!(c in IDX))return null;
+  const i=IDX[c],C=D.cols,R=Math.ceil(D.cat.length/C);
+  return {x:(i%C)/(C-1)*100,y:Math.floor(i/C)/(R-1)*100,size:`${C*100}% ${R*100}%`,label:D.cat[i]};
+}
+function catStyle(code){const p=catPos(code);return p?`background-size:${p.size};background-position:${p.x}% ${p.y}%`:''}
+function setCat(el,code){const p=catPos(code);el.classList.toggle('none',!p);el.style.cssText=p?catStyle(code):'';return p}
+function parchPos(k){const [r,c]=k.split(',').map(Number);return `${(c-1)/11*100}% ${(r-1)/19*100}%`}
+function issueUrl(k,kind){
+  const t=kind==='agree'?`[glyph ${k}] agree`:`[glyph ${k}] proposal: `;
+  const b=kind==='agree'?`Cell (${k}): I agree with the current proposal.\n\nWhy:\n`:`Cell (${k})\n\nProposed Bonn code (e.g. 185bv):\n\nWhy (what matches, what doesn't):\n`;
+  return `https://github.com/${OWNER}/${REPO}/issues/new?title=${encodeURIComponent(t)}&body=${encodeURIComponent(b)}`;
+}
+function stats(){
+  const n={sure:0,probable:0,uncertain:0};D.cells.forEach(c=>n[c.conf]++);
+  const all=Object.values(P).flat();const who=new Set(all.map(p=>p.user));
+  $('stats').innerHTML=[[n.sure,'sure'],[n.probable,'probable'],[n.uncertain,'uncertain'],[all.length,'proposals'],[who.size,'contributors']].map(([v,l])=>`<div class="stat"><b>${v}</b><span>${l}</span></div>`).join('');
+}
+function render(){
+  const q=query.trim().toLowerCase().replace(/[()\s]/g,'');
+  const list=D.cells.filter(c=>{
+    const ps=P[c.k]||[];
+    if(filter==='props'){if(!ps.length)return false}else if(filter!=='all'&&c.conf!==filter)return false;
+    if(q&&!(c.k===q||c.code.toLowerCase().includes(q)||ps.some(p=>p.code.toLowerCase().includes(q))))return false;
+    return true});
+  $('grid').innerHTML=list.map(c=>{const n=(P[c.k]||[]).length,p=catPos(c.code);
+    return `<button class="card" data-k="${c.k}" style="--c:${COL[c.conf]}" aria-label="Cell (${c.k}), ${c.conf}"><span class="pair"><span class="tile pt" style="background-position:${parchPos(c.k)}"></span><span class="tile ct${p?'':' none'}" style="${catStyle(c.code)}"></span></span><span class="k"><span>(${c.k}) <span class="l">${esc(c.l)}</span></span>${n?`<span class="n">${n}</span>`:''}</span><span class="code">${esc(c.code||'?')} · ${c.conf}</span></button>`}).join('')||'<p>No cell matches.</p>';
+  stats();
+}
+function openCell(i){
+  cur=i;const c=D.cells[i];
+  $('box').style.setProperty('--c',COL[c.conf]);
+  $('dt').textContent=`Cell (${c.k})${c.l?' – letter '+c.l:''}`;
+  $('dp').style.backgroundPosition=parchPos(c.k);
+  setCat($('dc'),c.code);$('dcc').textContent='Our proposal: '+(c.code||'no sign yet')+' ('+c.conf+')';
+  $('dn').textContent=c.note||'—';
+  const ps=P[c.k]||[];
+  $('dl').innerHTML=ps.length?ps.map(p=>`<li><span class="tile ct${catPos(p.code)?'':' none'}" style="${catStyle(p.code)}"></span><span><span class="who">${esc(p.user)}</span> ${p.agree?'· agrees with the current proposal':(p.code?'· proposes <b>'+esc(p.code)+'</b>':'')} · 👍 ${p.votes} · 💬 ${p.comments}<br>${esc(p.why)}<br><a href="${esc(p.url)}" target="_blank" rel="noopener">Open on GitHub</a> <span class="when">${esc(new Date(p.at).toLocaleDateString())}</span></span></li>`).join(''):'<li style="display:block">No proposal yet for this cell.</li>';
+  $('propose').href=issueUrl(c.k,'p');$('agree').href=issueUrl(c.k,'agree');
+  $('pcode').value='';setCat($('pprev'),'');
+  $('dlg').classList.add('on');$('close').focus();
+}
+function closeDlg(){$('dlg').classList.remove('on')}
+document.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.f;document.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===b));render()}));
+$('q').addEventListener('input',e=>{query=e.target.value;render()});
+$('grid').addEventListener('click',e=>{const b=e.target.closest('.card');if(b)openCell(D.cells.findIndex(c=>c.k===b.dataset.k))});
+$('close').addEventListener('click',closeDlg);
+$('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))closeDlg()});
+$('prev').addEventListener('click',()=>openCell((cur+239)%240));
+$('next').addEventListener('click',()=>openCell((cur+1)%240));
+$('pcode').addEventListener('input',e=>setCat($('pprev'),e.target.value));
+addEventListener('keydown',e=>{if(!$('dlg').classList.contains('on'))return;if(e.key==='Escape')closeDlg();if(e.target.matches('input'))return;if(e.key==='ArrowLeft')$('prev').click();if(e.key==='ArrowRight')$('next').click()});
+
+function parseIssue(it){
+  const m=/\[glyph\s*\(?\s*(\d{1,2})\s*,\s*(\d{1,2})\s*\)?\]/i.exec(it.title||'');if(!m)return null;
+  const k=`${+m[1]},${+m[2]}`;const body=it.body||'';
+  const agree=/\]\s*agree/i.test(it.title)||/I agree/i.test(body);
+  let code='';const cm=/proposal:\s*([0-9]{1,4}[a-z]{0,3})/i.exec(it.title)||/code[^:\n]*:\s*\n?\s*([0-9]{1,4}[a-z]{0,3})/i.exec(body);if(cm)code=cm[1];
+  const why=(/Why[^\n]*:\s*\n?([\s\S]*)/i.exec(body)||[,''])[1].trim().slice(0,400);
+  return {k,code,agree,why,user:it.user?.login||'?',votes:it.reactions?.['+1']||0,comments:it.comments||0,url:it.html_url,at:it.created_at,closed:it.state==='closed'};
+}
+async function loadIssues(){
+  try{
+    let page=1,all=[];
+    while(page<=5){
+      const r=await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/issues?state=open&per_page=100&page=${page}`,{headers:{Accept:'application/vnd.github+json'}});
+      if(!r.ok)throw new Error(r.status);
+      const a=await r.json();all=all.concat(a.filter(x=>!x.pull_request));if(a.length<100)break;page++;
+    }
+    P={};all.map(parseIssue).filter(Boolean).forEach(p=>(P[p.k]=P[p.k]||[]).push(p));
+    for(const k in P)P[k].sort((a,b)=>b.votes-a.votes);
+    $('status').innerHTML=`Proposals come from <a href="https://github.com/${esc(OWNER)}/${esc(REPO)}/issues">GitHub issues</a> and refresh every 5 minutes. Last update: ${new Date().toLocaleTimeString()}.`;
+    render();if($('dlg').classList.contains('on'))openCell(cur);
+  }catch(e){$('status').innerHTML=`Couldn't load proposals right now (GitHub limit or offline). See them on <a href="https://github.com/${esc(OWNER)}/${esc(REPO)}/issues">GitHub</a>.`}
+}
+(async()=>{
+  try{D=await (await fetch('data.json')).json()}catch(e){$('grid').textContent="Couldn't load data.json.";return}
+  D.cat.forEach((l,i)=>{IDX[l.split(' ')[0].toLowerCase()]=i});
+  render();loadIssues();setInterval(loadIssues,300000);
+})();
+}
+</script>
+</body>
+</html>
