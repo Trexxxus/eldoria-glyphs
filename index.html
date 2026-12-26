@@ -30,7 +30,11 @@ header p{max-width:75ch;margin:10px 0 0;color:#e8d8bb}
 #q{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:8px 12px;font-size:16px;min-height:40px;flex:1 1 180px;max-width:280px}
 @media(max-width:900px){.bar{position:static}}
 main{padding:18px 16px 40px}
-#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+#gw{overflow-x:auto;padding-bottom:6px}
+#grid{display:grid;grid-template-columns:repeat(12,minmax(84px,1fr));gap:6px;min-width:1060px}
+.card.dim{opacity:.22}
+.card{padding:4px!important;gap:3px!important}
+.card .k{font-size:12px}.card .code{font-size:11px;line-height:1.25}
 .card{background:color-mix(in srgb,var(--c) var(--tint,14%),var(--panel));border:var(--fw,3px) solid var(--c);border-radius:10px;padding:8px;text-align:start;color:var(--ink);display:flex;flex-direction:column;gap:6px}
 .card:hover{box-shadow:0 0 0 3px var(--accent)}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:4px}
@@ -76,7 +80,7 @@ main{padding:18px 16px 40px}
 <input id="q" type="search" placeholder="Cell 3,10 or code 185bv…" aria-label="Search a cell or a code">
 </div></div>
 <main><div class="wrap">
-<div id="grid"></div>
+<div id="gw"><div id="grid"></div></div>
 <p class="foot">Glyph crops: the game's bottle parchment. Signs: Bonn catalogue (Thesaurus of Maya writing, TWKM codes); readings at <a href="https://mayaglyphs.org/concTWKM.html">mayaglyphs.org</a>. Our notes are in French. Full table: <a href="glyphs.csv">glyphs.csv</a>.</p>
 </div></main>
 
@@ -123,13 +127,13 @@ function stats(){
 }
 function render(){
   const q=query.trim().toLowerCase().replace(/[()\s]/g,'');
-  const list=D.cells.filter(c=>{
-    const ps=P[c.k]||[];
+  const match=c=>{const ps=P[c.k]||[];
     if(filter==='props'){if(!ps.length)return false}else if(filter!=='all'&&c.conf!==filter)return false;
     if(q&&!(c.k===q||c.code.toLowerCase().includes(q)||ps.some(p=>p.code.toLowerCase().includes(q))))return false;
-    return true});
+    return true};
+  const list=D.cells;
   $('grid').innerHTML=list.map(c=>{const n=(P[c.k]||[]).length,p=catPos(c.code);
-    return `<button class="card" data-k="${c.k}" style="--c:${COL[c.conf]}" aria-label="Cell (${c.k}), ${c.conf}"><span class="pair"><span class="tile pt" style="background-position:${parchPos(c.k)}"></span><span class="tile ct${p?'':' none'}" style="${catStyle(c.code)}"></span></span><span class="k"><span>(${c.k}) <span class="l">${esc(c.l)}</span></span>${n?`<span class="n">${n}</span>`:''}</span><span class="code">${esc(c.code||'?')} · ${c.conf}</span></button>`}).join('')||'<p>No cell matches.</p>';
+    return `<button class="card${match(c)?'':' dim'}" data-k="${c.k}" style="--c:${COL[c.conf]}" aria-label="Cell (${c.k}), ${c.conf}"><span class="pair"><span class="tile pt" style="background-position:${parchPos(c.k)}"></span><span class="tile ct${p?'':' none'}" style="${catStyle(c.code)}"></span></span><span class="k"><span>(${c.k}) <span class="l">${esc(c.l)}</span></span>${n?`<span class="n">${n}</span>`:''}</span><span class="code">${esc(c.code||'?')} · ${c.conf}${c.by?' · ✔ '+esc(c.by):''}</span></button>`}).join('');
   stats();
 }
 function openCell(i){
@@ -138,7 +142,7 @@ function openCell(i){
   $('dt').textContent=`Cell (${c.k})${c.l?' – letter '+c.l:''}`;
   $('dp').style.backgroundPosition=parchPos(c.k);
   setCat($('dc'),c.code);$('dcc').textContent='Our proposal: '+(c.code||'no sign yet')+' ('+c.conf+')';
-  $('dn').textContent=c.note||'—';
+  $('dn').textContent=(c.by?'✔ Thanks to '+c.by+' – ':'')+(c.note||'—');
   const ps=P[c.k]||[];
   $('dl').innerHTML=ps.length?ps.map(p=>`<li><span class="tile ct${catPos(p.code)?'':' none'}" style="${catStyle(p.code)}"></span><span><span class="who">${esc(p.user)}</span> ${p.agree?'· agrees with the current proposal':(p.code?'· proposes <b>'+esc(p.code)+'</b>':'')} · 👍 ${p.votes} · 💬 ${p.comments}<br>${esc(p.why)}<br><a href="${esc(p.url)}" target="_blank" rel="noopener">Open on GitHub</a> <span class="when">${esc(new Date(p.at).toLocaleDateString())}</span></span></li>`).join(''):'<li style="display:block">No proposal yet for this cell.</li>';
   $('propose').href=issueUrl(c.k,'p');$('agree').href=issueUrl(c.k,'agree');
@@ -160,19 +164,27 @@ function parseIssue(it){
   const m=/\[glyph\s*\(?\s*(\d{1,2})\s*,\s*(\d{1,2})\s*\)?\]/i.exec(it.title||'');if(!m)return null;
   const k=`${+m[1]},${+m[2]}`;const body=it.body||'';
   const agree=/\]\s*agree/i.test(it.title)||/I agree/i.test(body);
-  let code='';const cm=/proposal:\s*([0-9]{1,4}[a-z]{0,3})/i.exec(it.title)||/code[^:\n]*:\s*\n?\s*([0-9]{1,4}[a-z]{0,3})/i.exec(body);if(cm)code=cm[1];
+  let code='';const cm=/proposal:\s*([0-9]{1,4}[a-z]{0,3})/i.exec(it.title)||/code[^:\n]*:\s*\n?\s*([0-9]{1,4}[a-z]{0,3})/i.exec(body)||/alt="[^"]*?([0-9]{2,4}[a-z]{0,3})"/i.exec(body);if(cm)code=cm[1];
   const why=(/Why[^\n]*:\s*\n?([\s\S]*)/i.exec(body)||[,''])[1].trim().slice(0,400);
-  return {k,code,agree,why,user:it.user?.login||'?',votes:it.reactions?.['+1']||0,comments:it.comments||0,url:it.html_url,at:it.created_at,closed:it.state==='closed'};
+  const labels=(it.labels||[]).map(l=>(l.name||'').toLowerCase());
+  return {k,code,agree,why,labels,user:it.user?.login||'?',votes:it.reactions?.['+1']||0,comments:it.comments||0,url:it.html_url,at:it.created_at,closed:it.state==='closed'};
 }
 async function loadIssues(){
   try{
     let page=1,all=[];
     while(page<=5){
-      const r=await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/issues?state=open&per_page=100&page=${page}`,{headers:{Accept:'application/vnd.github+json'}});
+      const r=await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/issues?state=all&per_page=100&page=${page}`,{headers:{Accept:'application/vnd.github+json'}});
       if(!r.ok)throw new Error(r.status);
       const a=await r.json();all=all.concat(a.filter(x=>!x.pull_request));if(a.length<100)break;page++;
     }
-    P={};all.map(parseIssue).filter(Boolean).forEach(p=>(P[p.k]=P[p.k]||[]).push(p));
+    P={};
+    const base=window.__base||(window.__base=JSON.parse(JSON.stringify(D.cells)));
+    D.cells=JSON.parse(JSON.stringify(base));
+    all.map(parseIssue).filter(Boolean).sort((a,b)=>a.at<b.at?-1:1).forEach(p=>{
+      const lv=p.labels.includes('sure')?'sure':p.labels.includes('probable')?'probable':null;
+      if(lv){const c=D.cells.find(x=>x.k===p.k);if(c){if(p.code)c.code=p.code;c.conf=lv;c.by=p.user;c.note='Validated from '+p.user+"'s proposal ("+p.url.split('/').pop()+'). '+(p.why||'')}return}
+      if(p.labels.includes('rejected')||p.closed)return;
+      (P[p.k]=P[p.k]||[]).push(p)});
     for(const k in P)P[k].sort((a,b)=>b.votes-a.votes);
     $('status').innerHTML=`Proposals come from <a href="https://github.com/${esc(OWNER)}/${esc(REPO)}/issues">GitHub issues</a> and refresh every 5 minutes. Last update: ${new Date().toLocaleTimeString()}.`;
     render();if($('dlg').classList.contains('on'))openCell(cur);
