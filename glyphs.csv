@@ -61,7 +61,7 @@ row,col,bonn_code,note,confidence,eldoria_letter,validated_from
 5,12,514bv,E'TEJ? autorité [haut : rond noirci + 4 traits ; bas : cuvette à 2 panneaux],uncertain,,
 6,1,705st,AAN courir,sure,,
 6,2,1708st,"PALAW/POLAW océan, mer",sure,,
-6,3,,- - [préfixe tête ronde à 2 cercles + cartouche avec motif « flamme » ; aucun signe du catalogue local ne colle ; pistes faibles 2034st ich / 197st k'e / 1513st MUK],uncertain,,
+6,3,197st,"Validated as sure: Bonn 197st, proposed by NOSTRAGolden (issue #11).",sure,,NOSTRAGolden
 6,4,521st,WINIK/WINAL personne ; période de 20 jours [alt 665st HUUN],probable,,
 6,5,1872st?,"OTOOT? maison [tête d'oiseau/serpent à bec recourbé ; rien de convaincant, alt 1634st TIL, 1647st]",uncertain,,
 6,6,504st,"AK'AB nuit, obscurité",sure,,
@@ -92,9 +92,9 @@ row,col,bonn_code,note,confidence,eldoria_letter,validated_from
 8,7,74tv,ma -,sure,,
 8,8,2034st?,ich? - [lettre rouge D peinte dessus ; colonne de préfixes à gauche + cartouche],uncertain,D,
 8,9,669hc,k'a - [peigne],sure,,
-8,10,1903bv?,"tzo (MHD) - [bande + diagonales à feuilles, comme 1903bv tourné de 180° ; alt 274st TAL]",uncertain,,
+8,10,274,"Validated as sure: Bonn 274, proposed by NOSTRAGolden (issue #5). Square variant of 274 TAL (top band, diagonal with two leaves).",sure,,NOSTRAGolden
 8,11,1527hs,ICH'AAK griffe,probable,,
-8,12,1539st?,tz'i chauve-souris [alt 1517st ANTZ],uncertain,,
+8,12,1539st,"Validated as sure: Bonn 1539st, proposed by NOSTRAGolden (issue #12).",sure,,NOSTRAGolden
 9,1,1538st,(T756d) tz'i/SUUTZ'? chauve-souris (conflation),probable,,
 9,2,549bt,PAXHAAB mois Pax [crochets en haut ; alt 548bt HAAB],probable,,
 9,3,529?,"WITZ montagne [volutes + triangle de points, dessin abîmé]",uncertain,,
@@ -125,7 +125,7 @@ row,col,bonn_code,note,confidence,eldoria_letter,validated_from
 11,4,LETTRE-O,"- lettre rouge O dans un ovale, entourée d'~8 petits affixes (spirales, carrés, barres) [pas un signe unique du catalogue ; même chose au verso]",uncertain,O,
 11,5,1621st,UUN 'avocat'(?) / mois K'ank'in,sure,,
 11,6,1938st,- (sans lecture),sure,,
-11,7,,"- cadre double, 2 traits verticaux, base à 2 lobes, ~6 points [aucun candidat ; famille 543st/579st la plus proche ; recto masqué par un curseur souris, verso net]",uncertain,,
+11,7,665st,"Validated as sure: Bonn 665st, proposed by NOSTRAGolden (issue #13).",sure,,NOSTRAGolden
 11,8,COMPOSITE,"- bloc de 6-7 petits affixes dont IK' ('T' = vent), boîte à 2-3 barres verticales, volutes [pas un signe unique ; 1611st/2042bv rejetés]",uncertain,,
 11,9,563st,tz'i syllabe tz'i (chien = tz'i'),sure,,
 11,10,804st,- (sans lecture),sure,,
@@ -135,7 +135,7 @@ row,col,bonn_code,note,confidence,eldoria_letter,validated_from
 12,2,647st,- (sans lecture; fleur à 6 pétales dans cadre) [table auto : 595tm no = FAUX],sure,,
 12,3,1858st,"ELK'IN 'est, orient'",sure,,
 12,4,,"- 3-4 bandes courbes parallèles en diagonale [630mt sa (auto) FAUX ; 1903bt / 192st essayés, non]",uncertain,,
-12,5,,"- visage frontal : bandeau, 2 yeux noirs, 3 protubérances en bas [1649st (auto) FAUX ; 565/579/1764/2021 non]",uncertain,,
+12,5,681st,"Validated as sure: Bonn 681st, proposed by NOSTRAGolden (issue #14).",sure,,NOSTRAGolden
 12,6,1900tv,tze syllabe tze [auto 609hp TZ'AM FAUX],probable,,
 12,7,,"- tête étroite de profil, gros œil rond, chevelure, élément bouclé à gauche [1501br me (auto) FAUX]",uncertain,,
 12,8,1869st,AJAW 'seigneur' / jour Ajaw,probable,,
@@ -152,7 +152,7 @@ row,col,bonn_code,note,confidence,eldoria_letter,validated_from
 13,7,1859st,"ALAY 'ici, ceci' (formule dédicatoire) [181bh ja = dessin identique]",probable,,
 13,8,185bb,"NAAB 'étang, mer'",sure,,
 13,9,704st,ICH (sens incertain),sure,,
-13,10,,"- cartouche ovale vertical, œil concentrique, volutes, points en haut [1903bt (auto) FAUX]",uncertain,,
+13,10,740st,"Validated as sure: Bonn 740st, proposed by NOSTRAGolden (issue #15).",sure,,NOSTRAGolden
 13,11,1949st,"NAAB 'étang, mer'",probable,,
 13,12,,"- signe symétrique en « H » à volutes dans double cadre [≠ Kawak 528 (toutes variantes 528 vérifiées), ≠ TZ'AK 1650-1661 ; auto 528ex FAUX]",uncertain,,
 14,1,1535md,LAM 'diminuer' / jour Lamat,sure,,
@@ -176,7 +176,7 @@ row,col,bonn_code,note,confidence,eldoria_letter,validated_from
 15,7,624st,PAKAL 'bouclier',sure,,
 15,8,653st,JUL 'percer',sure,,
 15,9,1741st,WAYWAL 'sorcier' (way),probable,,
-15,10,,"- case tachée ; base à 2 lobes ponctués (même famille que (11,7) ?) [verso mal recalé (s=0,38)]",uncertain,,
+15,10,643st,"Validated as sure: Bonn 643st, proposed by NOSTRAGolden (issue #10).",sure,,NOSTRAGolden
 15,11,1919st,AL 'enfant (d'une mère)',sure,,
 15,12,121hc,WIN LEEM (sens incertain) [617hc ALAY = dessin quasi identique ; ≠ 370hc tzu (pas de bosse)],probable,,
 16,1,,"? ? tête + rond à 3 points ; auto 1578hh rejeté, rien de convaincant au catalogue",uncertain,,
@@ -193,7 +193,7 @@ row,col,bonn_code,note,confidence,eldoria_letter,validated_from
 16,12,723st,- (non lu),probable,,
 17,1,257hc?,TOOK' silex,uncertain,,
 17,2,506st,wa/WAAJ tamal/nourriture 1899st ALAY quasi identique au dessin,probable,,
-17,3,,? ? 2 bandes diagonales ; auto 1656st rejeté ; 3001st/2052st non,uncertain,,
+17,3,1685st,"Validated as sure: Bonn 1685st, proposed by NOSTRAGolden (issue #9).",sure,,NOSTRAGolden
 17,4,,? ? 2 petits éléments sur bol à visage ; auto 93bh rejeté,uncertain,,
 17,5,2008st,ta ta(syllabe),probable,,
 17,6,501st,ba ba(syllabe),probable,,
@@ -203,11 +203,11 @@ row,col,bonn_code,note,confidence,eldoria_letter,validated_from
 17,10,1758va,PUL brûler,probable,,
 17,11,767st,LAKAM grand/bannière,probable,,
 17,12,87bv,TE' arbre/bois alt. 78bv TE',probable,,
-18,1,,? ? auto 606hh TAN rejeté,uncertain,,
+18,1,1744st,"Validated as sure: Bonn 1744st, proposed by NOSTRAGolden (issue #6).",sure,,NOSTRAGolden
 18,2,1031st,WITZ' éclabousser/cascade,probable,,
 18,3,1584st,- (non lu),probable,,
 18,4,1028st,- main+visage(non lu),sure,,
-18,5,,? ? rond hachuré + panneau hachuré + spirale ; auto 678st KO'HAW rejeté,uncertain,,
+18,5,1670st,"Validated as sure: Bonn 1670st, proposed by NOSTRAGolden (issue #7).",sure,,NOSTRAGolden
 18,6,808st,"- (non lu, famille ba/ma)",probable,,
 18,7,672hh,ho ho(syllabe),sure,,
 18,8,69bv,je je(syllabe),probable,,
@@ -237,5 +237,5 @@ row,col,bonn_code,note,confidence,eldoria_letter,validated_from
 20,8,1921st,wa wa(syllabe),sure,,
 20,9,1014st,T'AB monter hésite avec 64st ITZAM,uncertain,,
 20,10,1502st,- (non lu),probable,,
-20,11,2021st,- visage frontal encadré(non lu) CORRECTION : auto 659st ne rejeté,probable,,
+20,11,533st,"Validated as sure: Bonn 533st, proposed by NOSTRAGolden (issue #8).",sure,,NOSTRAGolden
 20,12,1003st,BALUUN/YAX jaguar,probable,,
