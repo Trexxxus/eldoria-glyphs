@@ -26,3 +26,6 @@ Catalogue readings: https://mayaglyphs.org/concTWKM.html
 
 ## Files
 - `index.html` – the site · `data.json` – cells, proposed codes, notes · `parch.jpg` – the 240 parchment cells (sprite) · `cat.jpg` – the 1,588 catalogue signs (sprite) · `glyphs.csv` – reference table.
+
+## Changing the colours
+Edit [`config.json`](config.json) on GitHub (pencil icon): `sure`, `probable`, `uncertain` take a colour code like `#1f7a5c` or a colour name like `purple`; `frame_width_px` is the frame thickness (0–12); `background_tint_percent` how strongly the card is tinted (0–100). Commit, and the site updates within a minute or two – the link stays the same.

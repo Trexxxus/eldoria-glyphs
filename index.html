@@ -31,7 +31,7 @@ header p{max-width:75ch;margin:10px 0 0;color:#e8d8bb}
 @media(max-width:900px){.bar{position:static}}
 main{padding:18px 16px 40px}
 #grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
-.card{background:color-mix(in srgb,var(--c) 14%,var(--panel));border:3px solid var(--c);border-radius:10px;padding:8px;text-align:start;color:var(--ink);display:flex;flex-direction:column;gap:6px}
+.card{background:color-mix(in srgb,var(--c) var(--tint,14%),var(--panel));border:var(--fw,3px) solid var(--c);border-radius:10px;padding:8px;text-align:start;color:var(--ink);display:flex;flex-direction:column;gap:6px}
 .card:hover{box-shadow:0 0 0 3px var(--accent)}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:4px}
 .tile{display:block;aspect-ratio:1;border-radius:4px;background-repeat:no-repeat;background-color:#fff}
@@ -96,6 +96,7 @@ main{padding:18px 16px 40px}
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const COL={sure:'var(--jade)',probable:'var(--amber)',uncertain:'var(--red)'};
+const okColor=v=>typeof v==='string'&&/^#[0-9a-f]{3,8}$|^[a-z]{3,20}$/i.test(v.trim());
 // Repository: from the GitHub Pages address (owner.github.io/repo), or set here by hand.
 const OWNER=location.hostname.endsWith('github.io')?location.hostname.split('.')[0]:'YOUR-GITHUB-NAME';
 const REPO=location.hostname.endsWith('github.io')?(location.pathname.split('/')[1]||OWNER+'.github.io'):'eldoria-glyphs';
@@ -178,6 +179,9 @@ async function loadIssues(){
   }catch(e){$('status').innerHTML=`Couldn't load proposals right now (GitHub limit or offline). See them on <a href="https://github.com/${esc(OWNER)}/${esc(REPO)}/issues">GitHub</a>.`}
 }
 (async()=>{
+  try{const cf=await (await fetch('config.json',{cache:'no-store'})).json();const R=document.documentElement.style;
+    if(okColor(cf.sure))R.setProperty('--jade',cf.sure.trim());if(okColor(cf.probable))R.setProperty('--amber',cf.probable.trim());if(okColor(cf.uncertain))R.setProperty('--red',cf.uncertain.trim());
+    const fw=+cf.frame_width_px;if(fw>=0&&fw<=12)R.setProperty('--fw',fw+'px');const ti=+cf.background_tint_percent;if(ti>=0&&ti<=100)R.setProperty('--tint',ti+'%');}catch(e){}
   try{D=await (await fetch('data.json')).json()}catch(e){$('grid').textContent="Couldn't load data.json.";return}
   D.cat.forEach((l,i)=>{IDX[l.split(' ')[0].toLowerCase()]=i});
   render();loadIssues();setInterval(loadIssues,300000);
