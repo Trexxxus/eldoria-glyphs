@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Eldoria parchment – the verso glyphs</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+SC:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f1e7d3,#1b140d);--panel:light-dark(#fbf5e8,#271d13);--ink:light-dark(#2a1d10,#f1e6d2);--mute:light-dark(#6e5a43,#b9a68b);--line:light-dark(#d8c6a5,#4a3826);--jade:#1f7a5c;--amber:#c98a12;--red:#b3362b;--blue:#2d6cdf;--accent:light-dark(#8c2f1c,#e3734f)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Cormorant SC",Georgia,serif;line-height:1.05;margin:0}
+button{font:inherit;cursor:pointer}a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header{background:linear-gradient(180deg,#3a2614,#22160b);color:#f4e8d0;padding:26px 16px 20px}
+header a{color:#f6d58a}
+.wrap{max-width:1240px;margin:0 auto}
+header h1{font-size:clamp(32px,5vw,48px);color:#f6d58a}
+header p{max-width:78ch;margin:10px 0 0;color:#e8d8bb}
+.facts{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:14px}
+.facts b{font-size:26px;display:block;line-height:1}.facts span{font-size:13px;color:#d9c6a3}
+.bar{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--line);padding:10px 16px}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:8px 14px;min-height:40px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+@media(max-width:900px){.bar{position:static}}
+main{padding:18px 16px 40px}
+.tile{display:block;aspect-ratio:1;border-radius:4px;background-repeat:no-repeat;background-color:#fff}
+.pt{background-image:url(parch.jpg);background-size:1200% 2000%}
+.vt{background-image:url(vsprite.jpg)}
+.ct{background-image:url(cat.jpg)}
+.none{background:repeating-linear-gradient(45deg,#fff 0 6px,#ddd 6px 7px)}
+#gw{overflow-x:auto;padding-bottom:6px}
+#grid{display:grid;grid-template-columns:repeat(12,minmax(84px,1fr));gap:6px;min-width:1060px}
+.card{background:color-mix(in srgb,var(--c) 14%,var(--panel));border:3px solid var(--c);border-radius:10px;padding:4px;text-align:start;color:var(--ink);display:flex;flex-direction:column;gap:3px}
+.card:hover{box-shadow:0 0 0 3px var(--accent)}
+.card.miss{--c:var(--red);border-style:dashed}
+.card.dim{opacity:.22}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:3px}
+.k{font-weight:700;font-size:12px}.tag{font-size:11px;color:var(--mute);line-height:1.25}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;color:var(--mute);margin:0 0 12px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:5px}
+#mapv{display:none;grid-template-columns:minmax(0,1fr) minmax(0,320px);gap:18px;align-items:start}
+@media(max-width:820px){#mapv{grid-template-columns:minmax(0,1fr)}}
+.sheet{position:relative;max-width:640px}
+.sheet img{width:100%;display:block;border-radius:6px}
+.mk{position:absolute;width:6.6%;aspect-ratio:1;transform:translate(-50%,-50%);border:2px solid var(--c);border-radius:4px;background:color-mix(in srgb,var(--c) 18%,transparent);padding:0}
+.mk:hover,.mk.on{background:color-mix(in srgb,var(--c) 45%,transparent);box-shadow:0 0 0 2px #fff}
+.mk.dbl{border-width:3px;border-style:double}
+.lt{position:absolute;transform:translate(-50%,-50%);font-weight:700;color:#fff;background:var(--blue);border-radius:999px;padding:0 7px;font-size:13px;pointer-events:none}
+.side{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;position:sticky;top:76px}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+figure{margin:0}figcaption{font-size:12px;color:var(--mute);margin-top:3px}
+.note{background:var(--bg);border-radius:8px;padding:8px 10px;margin-top:10px;font-size:14px}
+.btn{display:inline-flex;align-items:center;background:var(--accent);color:#fff;border-radius:8px;padding:10px 16px;min-height:44px;font-weight:700;text-decoration:none;margin-top:10px}
+.lists{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:22px}
+.lists div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px}
+.lists h2{font-size:22px;margin-bottom:6px}
+.lists button{background:none;border:1px solid var(--line);border-radius:6px;padding:4px 8px;margin:2px;color:var(--ink)}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>The verso: a shuffled copy of the recto</h1>
+<p>The back of the bottle parchment holds 236 glyph drawings. Each one is a copy of a recto glyph, moved and slightly rotated: 233 recto glyphs, 3 of them drawn twice, 7 missing, and no new glyph. Check our matching cell by cell and report any mistake. <a href="./">Back to the recto mosaic</a>.</p>
+<div class="facts"><div><b>236</b><span>drawings</span></div><div><b>233</b><span>recto glyphs</span></div><div><b>7</b><span>missing</span></div><div><b>3</b><span>drawn twice</span></div><div><b>1</b><span>flipped (~200°)</span></div><div><b>9</b><span>letters</span></div></div>
+</div></header>
+<div class="bar"><div class="wrap">
+<button class="chip" data-v="grid" aria-pressed="true">Mosaic (12 columns)</button>
+<button class="chip" data-v="map" aria-pressed="false">Map of the verso</button>
+<span style="width:12px"></span>
+<button class="chip" data-f="all" aria-pressed="true">All</button>
+<button class="chip" data-f="special" aria-pressed="false">Missing, doubles, flipped</button>
+<button class="chip" data-f="weak" aria-pressed="false">Weak matches</button>
+</div></div>
+<main><div class="wrap">
+<p class="legend"><span><i style="background:var(--jade)"></i>sure</span><span><i style="background:var(--amber)"></i>probable</span><span><i style="background:var(--red)"></i>uncertain or missing (dashed)</span><span>Each card: recto glyph (left), its copy on the verso straightened (right).</span></p>
+<div id="gridv"><div id="gw"><div id="grid"></div></div></div>
+<div id="mapv"><div class="sheet" id="sheet"><img src="verso.jpg" alt="The verso of the parchment"></div><aside class="side" id="side"><p>Click a square on the verso to see which recto glyph it copies.</p></aside></div>
+<div class="lists" id="lists"></div>
+</div></main>
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const COL={sure:'var(--jade)',probable:'var(--amber)',uncertain:'var(--red)'};
+const OWNER=location.hostname.endsWith('github.io')?location.hostname.split('.')[0]:'Trexxxus';
+const REPO=location.hostname.endsWith('github.io')?(location.pathname.split('/')[1]||'eldoria-glyphs'):'eldoria-glyphs';
+let D,V,IDX={},byK={},cells={},filter='all',view='grid',sel=-1;
+const pp=k=>{const [r,c]=k.split(',').map(Number);return `background-position:${(c-1)/11*100}% ${(r-1)/19*100}%`};
+const vp=t=>`background-size:${V.cols*100}% ${V.rows*100}%;background-position:${(t%V.cols)/(V.cols-1)*100}% ${Math.floor(t/V.cols)/(V.rows-1)*100}%`;
+function cs(code){const c=String(code||'').trim().split(/[\s+]/)[0].toLowerCase();if(!(c in IDX))return null;const i=IDX[c],C=D.cols,N=Math.ceil(D.cat.length/C);return `background-size:${C*100}% ${N*100}%;background-position:${(i%C)/(C-1)*100}% ${Math.floor(i/C)/(N-1)*100}%`}
+const special=k=>V.missing.includes(k)||V.doubles.includes(k)||V.flipped.includes(k);
+const weak=k=>(byK[k]||[]).some(it=>it.s<0.66);
+function tag(k){const out=[];if(V.missing.includes(k))out.push('missing on verso');if(V.doubles.includes(k))out.push('drawn twice');if(V.flipped.includes(k))out.push('flipped ~200°');if(weak(k))out.push('weak match');return out.join(' · ')}
+function issue(k){const t=`[verso ${k}] `;const b=`Recto cell (${k})\n\nWhat's wrong with the verso match (wrong copy, missed copy, other):\n`;return `https://github.com/${OWNER}/${REPO}/issues/new?title=${encodeURIComponent(t)}&body=${encodeURIComponent(b)}`}
+function show(k){
+  const c=cells[k]||{},its=byK[k]||[],st=cs(c.code);
+  const vs=its.length?its.map(it=>`<figure><span class="tile vt" style="${vp(it.t)}"></span><figcaption>Verso${its.length>1?' copy':''} · score ${it.s} · ${it.a>0?'+':''}${it.a}°</figcaption></figure>`).join(''):'<figure><span class="tile none"></span><figcaption>Not on the verso</figcaption></figure>';
+  $('side').innerHTML=`<h2 style="font-size:28px">Recto cell (${esc(k)})</h2><div class="trio" style="margin-top:8px"><figure><span class="tile pt" style="${pp(k)}"></span><figcaption>Recto</figcaption></figure>${vs}<figure><span class="tile ct${st?'':' none'}" style="${st||''}"></span><figcaption>Sign: ${esc(c.code||'?')}</figcaption></figure></div>${tag(k)?`<div class="note"><b>${esc(tag(k))}</b></div>`:''}<div class="note">${esc(c.note||'')}</div><a class="btn" href="${issue(k)}" target="_blank" rel="noopener">Report a verso mistake</a>`;
+}
+function renderGrid(){
+  $('grid').innerHTML=D.cells.map(c=>{const its=byK[c.k]||[],m=!its.length;const keep=filter==='all'||(filter==='special'&&special(c.k))||(filter==='weak'&&weak(c.k));
+    return `<button class="card${m?' miss':''}${keep?'':' dim'}" data-k="${c.k}" style="--c:${COL[c.conf]}" aria-label="Cell ${c.k}"><span class="pair"><span class="tile pt" style="${pp(c.k)}"></span>${m?'<span class="tile none"></span>':`<span class="tile vt" style="${vp(its[0].t)}"></span>`}</span><span class="k">(${c.k})${its.length>1?' ×2':''}</span><span class="tag">${esc(tag(c.k)||c.code||'')}</span></button>`}).join('');
+}
+function renderMap(){
+  const sh=$('sheet');sh.querySelectorAll('.mk,.lt').forEach(e=>e.remove());
+  V.items.forEach((it,j)=>{const c=cells[it.k]||{};const keep=filter==='all'||(filter==='special'&&special(it.k))||(filter==='weak'&&it.s<0.66);if(!keep)return;
+    const b=document.createElement('button');b.className='mk'+(V.doubles.includes(it.k)?' dbl':'');b.style.left=it.x+'%';b.style.top=it.y+'%';b.style.setProperty('--c',COL[c.conf]||'var(--red)');b.style.transform=`translate(-50%,-50%) rotate(${it.a}deg)`;b.title=`Recto (${it.k})`;b.setAttribute('aria-label',`Verso copy of recto cell ${it.k}`);b.dataset.k=it.k;sh.appendChild(b)});
+  for(const [l,[x,y]] of Object.entries(V.letters)){const s=document.createElement('span');s.className='lt';s.textContent=l;s.style.left=x+'%';s.style.top=(y-3.2)+'%';sh.appendChild(s)}
+}
+function lists(){
+  const btns=a=>a.map(k=>`<button data-k="${k}">(${k})</button>`).join('');
+  $('lists').innerHTML=`<div><h2>Missing on the verso</h2>${btns(V.missing)}<p class="tag">Mostly at the start of rows (columns 1–3): looks like copy slips, not a code.</p></div><div><h2>Drawn twice</h2>${btns(V.doubles)}<p class="tag">(14,2) sits between the two missing cells (14,1) and (14,3).</p></div><div><h2>Flipped</h2>${btns(V.flipped)}<p class="tag">The only verso glyph turned by about 200°.</p></div><div><h2>Letters on the verso</h2><p>Top to bottom: <b>I E A R O L D</b>. Each sits on its own recto glyph and turns with it: no new information.</p></div>`;
+}
+function render(){if(view==='grid')renderGrid();else renderMap()}
+document.querySelectorAll('.chip[data-v]').forEach(b=>b.addEventListener('click',()=>{view=b.dataset.v;document.querySelectorAll('.chip[data-v]').forEach(x=>x.setAttribute('aria-pressed',x===b));$('gridv').style.display=view==='grid'?'':'none';$('mapv').style.display=view==='map'?'grid':'none';render()}));
+document.querySelectorAll('.chip[data-f]').forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.f;document.querySelectorAll('.chip[data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b));render()}));
+document.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b||!D)return;const k=b.dataset.k;
+  if(view!=='map'){document.querySelector('.chip[data-v="map"]').click()}
+  document.querySelectorAll('.mk.on').forEach(x=>x.classList.remove('on'));document.querySelectorAll(`.mk[data-k="${k}"]`).forEach(x=>x.classList.add('on'));show(k);
+  const m=document.querySelector(`.mk[data-k="${k}"]`);if(m)m.scrollIntoView({block:'center',behavior:'smooth'});});
+(async()=>{
+  [D,V]=await Promise.all([fetch('data.json').then(r=>r.json()),fetch('verso.json').then(r=>r.json())]);
+  D.cat.forEach((l,i)=>{IDX[l.split(' ')[0].toLowerCase()]=i});D.cells.forEach(c=>cells[c.k]=c);V.items.forEach(it=>(byK[it.k]=byK[it.k]||[]).push(it));
+  lists();render();
+})();
+}
+</script>
+</body>
+</html>
