@@ -22,7 +22,7 @@ row,col,bonn_code,note,confidence,eldoria_letter,validated_from
 2,9,,"– – [visage, oreille dentelée ; pistes 1704st ALAY, 1695st LAJUN (TÊTE-NOMBRE 10 ?)]",uncertain,,
 2,10,222md,Checked by Trexxxus. PAS ouvrir ; découvrir [main en haut à gauche + natte en bas],sure,,
 2,11,1855st,Checked by Trexxxus. HUUN/hu bandeau ; papier/livre,sure,,
-2,12,,"– – [cartouche + guirlande de perles pendantes ; famille 501/502/1503, aucun bon]",uncertain,,
+2,12,507vc,"Validated as sure: Bonn 507vc, proposed by Claude (agents) (proposal #50).",sure,,Claude (agents)
 3,1,507hh,"Validated as sure: Bonn 507hh, proposed by Claude (agents) (proposal #25).",sure,,Claude (agents)
 3,2,1575st,Checked by Trexxxus. t'u (syllabe t'u) [famille ma/ba/1503 ; motif intérieur en crochet],sure,,
 3,3,267bv,Checked by Trexxxus. – (sans lecture) [tête de serpent à dents + 3 éléments en haut],sure,,
