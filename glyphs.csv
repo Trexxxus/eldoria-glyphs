@@ -23,7 +23,7 @@ row,col,bonn_code,note,confidence,eldoria_letter,validated_from
 2,10,222md,Checked by Trexxxus. PAS ouvrir ; découvrir [main en haut à gauche + natte en bas],sure,,
 2,11,1855st,Checked by Trexxxus. HUUN/hu bandeau ; papier/livre,sure,,
 2,12,,"– – [cartouche + guirlande de perles pendantes ; famille 501/502/1503, aucun bon]",uncertain,,
-3,1,,"– – [visage + colonne de 5 anneaux ; pistes 507hh TZIMAH/tzi, 77hh k'i]",uncertain,,
+3,1,507hh,"Validated as sure: Bonn 507hh, proposed by Claude (agents) (proposal #25).",sure,,Claude (agents)
 3,2,1575st,Checked by Trexxxus. t'u (syllabe t'u) [famille ma/ba/1503 ; motif intérieur en crochet],sure,,
 3,3,267bv,Checked by Trexxxus. – (sans lecture) [tête de serpent à dents + 3 éléments en haut],sure,,
 3,4,1537br,Checked by Trexxxus. HUL (ou 1585vc HUL) arriver ici (lecture) / probable (variante),sure,,
@@ -32,7 +32,7 @@ row,col,bonn_code,note,confidence,eldoria_letter,validated_from
 3,7,LETTRE,"E – – [lettre rouge sur le glyphe, aucun signe]",uncertain,E,
 3,8,,"– – [cartouche à anneau central sur pied à 4 pattes ; famille 1705 ALAY, pas trouvé]",uncertain,,
 3,9,731hh,Checked by Trexxxus. UH/UT visage ; lune,sure,,
-3,10,78bt + ?,"Maybe two glyphs combined: top = 78bt TE' (spiral + striped block, good match); bottom = main sign not identified (lead: 77st k'i/ch'i inside a cartouche). Earlier leads: 1776bv, 185bv NAAB.",uncertain,,
+3,10,79bv,"Validated as sure: Bonn 79bv, proposed by Claude (agents) (proposal #36).",sure,,Claude (agents)
 3,11,1633st,Checked by Trexxxus. – K'AN partiellement noirci (sens inconnu),sure,,
 3,12,1867bv,Checked by Trexxxus. cha (syllabe cha),sure,,
 4,1,1729st,Checked by Trexxxus. chi pulque,sure,,
@@ -54,7 +54,7 @@ row,col,bonn_code,note,confidence,eldoria_letter,validated_from
 5,5,LETTRE,L – – [lettre rouge sur le glyphe],uncertain,L,
 5,6,1900tc,Checked by Trexxxus. tze? (syllabe tze),sure,,
 5,7,732st,Checked by Trexxxus. – (sans lecture ; quadrilobe à point),sure,,
-5,8,,"– – [tête à couronne de perles, œil noir ; piste 1928st TZUTZ terminer]",uncertain,,
+5,8,1928st,"Validated as sure: Bonn 1928st, proposed by Claude (agents) (proposal #26).",sure,,Claude (agents)
 5,9,730st,Checked by Trexxxus. – (sans lecture),sure,,
 5,10,711st,Checked by Trexxxus. ke (syllabe ke),sure,,
 5,11,754st,Checked by Trexxxus. CHITAM/KITAM pécari,sure,,
@@ -87,7 +87,7 @@ row,col,bonn_code,note,confidence,eldoria_letter,validated_from
 8,2,1959st,Checked by Trexxxus. NEHN? miroir,sure,,
 8,3,529st,Checked by Trexxxus. WITZ montagne,sure,,
 8,4,,"- - [double cadre carré, grille croisée + « dents » ; aucun candidat (1640st, 1888st, 79bv, 86bv, 1795st)]",uncertain,,
-8,5,1862bh?,"KELEEM? fort, jeune homme",uncertain,,
+8,5,1862bh,"Validated as probable: Bonn 1862bh, proposed by Claude (agents) (proposal #38).",probable,,Claude (agents)
 8,6,1798st,Checked by Trexxxus. UH/ja (MHD) - [T1031a],sure,,
 8,7,74tv,Checked by Trexxxus. ma -,sure,,
 8,8,2034st?,ich? - [lettre rouge D peinte dessus ; colonne de préfixes à gauche + cartouche],uncertain,D,
@@ -185,13 +185,13 @@ row,col,bonn_code,note,confidence,eldoria_letter,validated_from
 16,4,685st,Checked by Trexxxus. - (non lu),sure,,
 16,5,1864st,Checked by Trexxxus. - (non lu),sure,,
 16,6,1909bv,"Checked by Trexxxus. AJAW seigneur 2 cartouches au-dessus + visage barbu, = auto",sure,,
-16,7,,? ? couronne dentée/pointillée sur caisson ; ressemble au haut de 1656st TZ'AK / 1662st mais base différente ; auto 1576bb rejeté,uncertain,,
+16,7,1628st,"Validated as probable: Bonn 1628st, proposed by Claude (agents) (proposal #34).",probable,,Claude (agents)
 16,8,662st,Checked by Trexxxus. - (non lu),sure,,
 16,9,1740st,Checked by Trexxxus. - (non lu),sure,,
 16,10,64st,Checked by Trexxxus. ITZAM Itzamnaaj/sage alt. 1014st T'AB,sure,,
 16,11,,? ? cadre + trait horizontal haut + trait vertical avec rond central ; auto 2057ex rejeté ; 731hh/2029st non,uncertain,,
 16,12,723st,Checked by Trexxxus. - (non lu),sure,,
-17,1,257hc?,TOOK' silex,uncertain,,
+17,1,257hc,"Validated as sure: Bonn 257hc, proposed by Claude (agents) (proposal #41).",sure,,Claude (agents)
 17,2,506st,Checked by Trexxxus. wa/WAAJ tamal/nourriture 1899st ALAY quasi identique au dessin,sure,,
 17,3,1685st,"Checked by Trexxxus. Validated as sure: Bonn 1685st, proposed by NOSTRAGolden (issue #9).",sure,,NOSTRAGolden
 17,4,,? ? 2 petits éléments sur bol à visage ; auto 93bh rejeté,uncertain,,
